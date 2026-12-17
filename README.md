@@ -20,7 +20,7 @@ A simple full-stack application that takes a webpage URL, scrapes its content, a
 | **Backend:** API endpoint that receives the URL | `POST /api/summarize` in `backend/app.py` accepts `{ "url": "..." }` |
 | **Scraping:** backend visits URL, extracts main text (basic HTML only) | `requests` + `BeautifulSoup` strip scripts/nav/footers and pull the main article text |
 | **AI Integration:** pass scraped text to a FREE AI API | [Groq](https://console.groq.com/keys) (`openai/gpt-oss-120b`, default) or [Google Gemini](https://aistudio.google.com/app/apikey) (`gemini-2.0-flash`). No paid OpenAI key is used |
-| **Display:** show summary nicely + "Loading..." state | Result card with title, summary, word count, model, source link; animated spinner while processing |
+| **Display:** show summary nicely + "Loading..." state | Result card with title, summary, word count, model, source link; animated progress bar while processing |
 | **Submission:** public GitHub repo + README with local run steps and `.env` location + live link | This README; repo and live links are listed at the bottom |
 
 **Stack used:** Python 3.10+ / Flask backend, hand-written HTML/CSS/vanilla JS frontend (no UI framework), no database required, deployed as a single service on Railway.
@@ -29,7 +29,7 @@ A simple full-stack application that takes a webpage URL, scrapes its content, a
 
 ## Features
 
-- Clean, responsive UI with URL input, **Summarize** button, and a **Loading...** spinner.
+- Clean, responsive UI with URL input, **Summarize** button, and a **Loading...** progress bar.
 - Backend strips scripts, styles, navigation, footers, and other non-content tags.
 - Uses a **free AI provider** — Groq (default) or Gemini — switchable with one environment variable.
 - Returns the summary, page title, word count, provider, and model used.
