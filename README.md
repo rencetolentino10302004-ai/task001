@@ -58,7 +58,7 @@ AI Web Scraper/
 │   ├── styles.css
 │   └── app.js              # fetch call + loading/result/error handling
 ├── app.py                  # root entrypoint for builders: gunicorn app:app
-├── requirements.txt        # root dependency file (includes backend/requirements.txt)
+├── requirements.txt        # root dependency list for builders (same packages as backend/requirements.txt)
 ├── runtime.txt             # pins Python 3.13.2 for Railway/Railpack
 ├── .env.example            # copy to .env — see section 2
 ├── .gitignore
