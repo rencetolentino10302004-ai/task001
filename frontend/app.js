@@ -47,7 +47,7 @@ async function summarize() {
   hideAll();
   const url = urlInput.value.trim();
   if (!url) {
-    showError("Please paste a URL first.");
+    showError("Paste a URL first — any public page will do.");
     urlInput.focus();
     return;
   }
@@ -76,10 +76,7 @@ async function summarize() {
     copyBtn.textContent = "Copy";
     result.hidden = false;
   } catch (err) {
-    showError(
-      "Could not connect to the backend. If you opened this page directly, " +
-      "make sure the Flask server is running on http://localhost:5000."
-    );
+    showError("Backend unreachable. Start Flask on http://localhost:5000 and try again.");
   } finally {
     setBusy(false);
   }

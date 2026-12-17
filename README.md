@@ -16,14 +16,14 @@ A simple full-stack application that takes a webpage URL, scrapes its content, a
 
 | Requirement | Implementation in this repo |
 |---|---|
-| **Frontend:** simple UI with a URL input field and a "Summarize" button | `frontend/index.html` — Bootstrap-styled input, button, "Try an example" helper, and result card |
+| **Frontend:** simple UI with a URL input field and a "Summarize" button | `frontend/index.html` — custom-styled input, button, "try an example" helper, and result card |
 | **Backend:** API endpoint that receives the URL | `POST /api/summarize` in `backend/app.py` accepts `{ "url": "..." }` |
 | **Scraping:** backend visits URL, extracts main text (basic HTML only) | `requests` + `BeautifulSoup` strip scripts/nav/footers and pull the main article text |
 | **AI Integration:** pass scraped text to a FREE AI API | [Groq](https://console.groq.com/keys) (`openai/gpt-oss-120b`, default) or [Google Gemini](https://aistudio.google.com/app/apikey) (`gemini-2.0-flash`). No paid OpenAI key is used |
 | **Display:** show summary nicely + "Loading..." state | Result card with title, summary, word count, model, source link; animated spinner while processing |
 | **Submission:** public GitHub repo + README with local run steps and `.env` location + live link | This README; repo and live links are listed at the bottom |
 
-**Stack used:** Python 3.10+ / Flask backend, vanilla HTML/CSS/JS + Bootstrap 5 frontend, PostgreSQL-free (no DB needed), deployed as a single service on Railway.
+**Stack used:** Python 3.10+ / Flask backend, hand-written HTML/CSS/vanilla JS frontend (no UI framework), no database required, deployed as a single service on Railway.
 
 ---
 
@@ -42,7 +42,7 @@ A simple full-stack application that takes a webpage URL, scrapes its content, a
 |---|---|
 | Backend | Python 3.10+, Flask, flask-cors, BeautifulSoup4, requests, python-dotenv |
 | AI | Groq (`openai/gpt-oss-120b`) or Gemini (`gemini-2.0-flash`) — both free tiers |
-| Frontend | HTML5, CSS3, vanilla JavaScript (ES6+), Bootstrap 5, Bootstrap Icons |
+| Frontend | Hand-written HTML5, CSS3, vanilla JavaScript (ES6+), Google Fonts (Newsreader, IBM Plex Mono, DM Sans) — no UI framework |
 | Deployment | Railway (Procfile + Gunicorn); also works on Render / Fly.io |
 
 ## Project Structure
