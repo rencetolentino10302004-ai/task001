@@ -234,8 +234,9 @@ Use the same start command above and set the same environment variables. Both pl
 
 ## Submission details
 
-- **Public GitHub repository:** https://github.com/rorensdeyb/AI_WebScraper
-- **Live demo:** `PENDING — add your deployed URL here (e.g. https://ai-webscraper.up.railway.app)`
+- **Public GitHub repository (portfolio):** https://github.com/rorensdeyb/AI_WebScraper
+- **Deployment repository (Railway):** https://github.com/rencetolentino10302004-ai/task001
+- **Live demo:** `PENDING — add your deployed URL here (e.g. https://task001.up.railway.app)`
 
 > After deploying, replace the line above with your real live link, then commit and push the change:
 > ```powershell
