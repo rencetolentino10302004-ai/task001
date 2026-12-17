@@ -1,0 +1,3 @@
+# Root requirements file so builders (Railpack/Railway, Render, etc.)
+# can detect this as a Python app and install every dependency.
+-r backend/requirements.txt

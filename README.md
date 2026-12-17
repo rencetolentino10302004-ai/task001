@@ -57,9 +57,12 @@ AI Web Scraper/
 │   ├── index.html          # UI: input, button, loading state, result card
 │   ├── styles.css
 │   └── app.js              # fetch call + loading/result/error handling
+├── app.py                  # root entrypoint for builders: gunicorn app:app
+├── requirements.txt        # root dependency file (includes backend/requirements.txt)
+├── runtime.txt             # pins Python 3.13.2 for Railway/Railpack
 ├── .env.example            # copy to .env — see section 2
 ├── .gitignore
-├── Procfile                # gunicorn backend.app:app ...
+├── Procfile                # gunicorn app:app ...
 └── README.md
 ```
 
@@ -128,8 +131,8 @@ From the project root:
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-.\.venv\Scripts\python.exe backend/app.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
 > On Windows, `python` may point to a broken Microsoft Store shortcut. Use `py` (the Python launcher) as shown above. On macOS/Linux, use `python3` and `source .venv/bin/activate`.
@@ -212,7 +215,7 @@ Error response:
 
 1. Push this folder to a **public GitHub repository**.
 2. Go to <https://railway.app> → **New Project** → **Deploy from GitHub repo** → select it.
-3. Railway detects the `Procfile` and installs `backend/requirements.txt`.
+3. Railway detects the root `app.py` / `requirements.txt` as a Python app and installs dependencies from `requirements.txt`.
 4. In the service's **Variables** tab, add:
    - `AI_PROVIDER=groq`
    - `GROQ_API_KEY=<your key>`
@@ -223,7 +226,7 @@ Error response:
 Start command (from `Procfile`):
 
 ```
-web: gunicorn backend.app:app --bind 0.0.0.0:$PORT --timeout 120
+web: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120
 ```
 
 ### Render / Fly.io
